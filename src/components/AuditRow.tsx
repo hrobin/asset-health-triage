@@ -17,7 +17,7 @@ export function AuditRow({ entry, onReopen }: { entry: AuditEntry; onReopen?: (r
           {DECISION_PAST[entry.kind]} by {entry.decidedBy}
         </span>
         {entry.kind !== 'reopen' && (
-          <span className="rounded-sm border border-text-secondary px-1 text-caption text-text-secondary">
+          <span className="rounded-sm border border-text-secondary px-1 text-caption-strong text-text-secondary">
             {followed ? 'AI followed' : 'AI overridden'}
           </span>
         )}

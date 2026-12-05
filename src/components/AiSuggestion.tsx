@@ -18,7 +18,7 @@ export function AiSuggestion({ suggestion, headingLevel = 3 }: { suggestion: AiS
 
   return (
     <section aria-labelledby={headingId} className="flex flex-col gap-3 rounded-md border border-ai-fill bg-ai-bg p-3">
-      <Heading id={headingId} className="flex items-center gap-1 text-caption text-ai-text">
+      <Heading id={headingId} className="flex items-center gap-1 text-caption-strong text-ai-text">
         <SparkleIcon />
         <span aria-hidden="true">Suggested</span>
         <VisuallyHidden>AI suggestion, {formatConfidence(confidence)}</VisuallyHidden>

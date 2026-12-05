@@ -121,11 +121,11 @@ export function TrendChart({ metric, severity }: { metric: Metric; severity: Sev
             <caption className="sr-only">{metric.name} readings, oldest first</caption>
             <thead className="text-text-secondary">
               <tr className="border-b border-border">
-                <th scope="col" className="py-1 pr-4">Taken</th>
-                <th scope="col" className="py-1 pr-4">
+                <th scope="col" className="py-1 pr-4 text-caption-strong">Taken</th>
+                <th scope="col" className="py-1 pr-4 text-caption-strong">
                   {metric.name} ({unit})
                 </th>
-                <th scope="col" className="py-1">Threshold {v(metric.threshold)}</th>
+                <th scope="col" className="py-1 text-caption-strong">Threshold {v(metric.threshold)}</th>
               </tr>
             </thead>
             <tbody className="tabular-nums">

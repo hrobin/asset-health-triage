@@ -58,6 +58,9 @@
   --text-caption: 12px; /* Fluent 2 Caption 1 */
   --text-caption--line-height: 16px;
   --text-caption--font-weight: 400;
+  --text-caption-strong: 12px; /* Fluent 2 Caption 1 Strong */
+  --text-caption-strong--line-height: 16px;
+  --text-caption-strong--font-weight: 600;
   --text-body: 14px; /* Fluent 2 Body 1 */
   --text-body--line-height: 20px;
   --text-body--font-weight: 400;

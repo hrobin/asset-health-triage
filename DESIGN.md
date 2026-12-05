@@ -49,7 +49,7 @@ Based on the Fluent 2 spacing ramp (fluent2.microsoft.design/layout): 4px base u
 ### Type (based on Fluent 2)
 Based on the Fluent 2 web type ramp (fluent2.microsoft.design/typography), with Fluent's
 sizes, line heights and weights, set in Inter instead of Segoe UI. Every text element
-uses one of these five styles; there are no other sizes or weights.
+uses one of these six styles; there are no other sizes or weights.
 
 | Style | Fluent 2 style | Size / line height | Weight | Use for |
 |---|---|---|---|---|
@@ -57,7 +57,8 @@ uses one of these five styles; there are no other sizes or weights.
 | subtitle | Subtitle 2 | 16 / 22 | 600 | Card titles (Open risks, the asset name, Today's decisions) |
 | body-strong | Body 1 Strong | 14 / 20 | 600 | Section headings inside cards, form labels, asset IDs in rows, buttons, error messages |
 | body | Body 1 | 14 / 20 | 400 | Row text, issue, AI recommendation and reason, confirmations, empty states, inputs |
-| caption | Caption 1 | 12 / 16 | 400 | Metadata (times, location, hints), badge and chip labels, chart labels, data tables |
+| caption-strong | Caption 1 Strong | 12 / 16 | 600 | Short labels that need emphasis at caption size: severity badges, the "Suggested" tag, "AI followed/overridden" chips, data table headers |
+| caption | Caption 1 | 12 / 16 | 400 | Metadata (times, location, hints), chart labels, data table cells |
 
 - Typeface: Inter for all text, UI and data alike. No monospace font.
 - Numbers: tabular-nums everywhere data appears (sensor values, timestamps,
