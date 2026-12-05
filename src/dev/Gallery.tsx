@@ -2,6 +2,8 @@ import type { ReactNode } from 'react'
 import { Button } from '../components/ui/Button'
 import { SeverityBadge } from '../components/SeverityBadge'
 import { SEVERITIES } from '../lib/severity'
+import { AiSuggestion } from '../components/AiSuggestion'
+import { SAMPLE_RISKS } from '../data/risks'
 
 /** Minimal review page: every component in its main states. Open at #gallery. */
 export function Gallery() {
@@ -13,6 +15,12 @@ export function Gallery() {
           {SEVERITIES.map((s) => (
             <SeverityBadge key={s} severity={s} />
           ))}
+        </div>
+      </Section>
+      <Section title="AI suggestion: normal and low confidence">
+        <div className="flex flex-col gap-4">
+          <AiSuggestion suggestion={SAMPLE_RISKS[0].suggestion} />
+          <AiSuggestion suggestion={SAMPLE_RISKS[3].suggestion} />
         </div>
       </Section>
       <Section title="Buttons">

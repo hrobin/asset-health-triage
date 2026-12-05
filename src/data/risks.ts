@@ -95,7 +95,7 @@ export const SAMPLE_RISKS: Risk[] = [
     },
     suggestion: {
       recommendation: 'reject',
-      nextStep: 'Likely a sensor fault, not a winding problem. Review raw readings before deciding.',
+      nextStep: 'Likely a sensor fault, not a winding problem.',
       confidence: 54,
       reason: 'Based on a single 131°C reading on Dec 4, with readings before and after near 93°C.',
     },
@@ -141,7 +141,7 @@ export const SAMPLE_RISKS: Risk[] = [
     },
     suggestion: {
       recommendation: 'reject',
-      nextStep: 'Likely a loose connection rather than a motor fault. Review raw readings before deciding.',
+      nextStep: 'Likely a loose connection rather than a motor fault.',
       confidence: 48,
       reason: 'Based on 3 short spikes in 14 days, each back to normal by the next reading.',
     },
