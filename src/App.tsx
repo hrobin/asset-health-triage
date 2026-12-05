@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { LiveRegionProvider } from './components/ui/LiveRegion'
 import { SkipLink } from './components/ui/SkipLink'
 import { Gallery } from './dev/Gallery'
+import { TriageScreen } from './screens/TriageScreen'
 
 function useHash() {
   const [hash, setHash] = useState(() => window.location.hash)
@@ -21,9 +22,7 @@ function App() {
       {hash === '#gallery' ? (
         <Gallery />
       ) : (
-        <main id="main" className="grid min-h-screen place-items-center">
-          <p className="text-base font-medium">Asset Health Triage</p>
-        </main>
+        <TriageScreen />
       )}
     </LiveRegionProvider>
   )

@@ -14,8 +14,10 @@ export function useRovingFocus<T extends HTMLElement>(ids: string[], preferredId
 
   const focusItem = useCallback((id: string) => {
     setActiveId(id)
-    // Wait a frame so a newly rendered item exists before focusing it.
-    requestAnimationFrame(() => elements.current.get(id)?.focus())
+    const el = elements.current.get(id)
+    if (el && el.isConnected) el.focus()
+    // Not rendered yet (e.g. a reopened risk): focus once it is.
+    else requestAnimationFrame(() => elements.current.get(id)?.focus())
   }, [])
 
   const onKeyDown = (event: KeyboardEvent) => {
