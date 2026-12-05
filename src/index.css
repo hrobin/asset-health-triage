@@ -67,6 +67,9 @@
   --text-body-strong: 14px; /* Fluent 2 Body 1 Strong */
   --text-body-strong--line-height: 20px;
   --text-body-strong--font-weight: 600;
+  --text-body-bold: 14px; /* Body 1 at Fluent fontWeightBold; exploration: queue row asset name */
+  --text-body-bold--line-height: 20px;
+  --text-body-bold--font-weight: 700;
   --text-subtitle: 16px; /* Fluent 2 Subtitle 2 */
   --text-subtitle--line-height: 22px;
   --text-subtitle--font-weight: 600;
