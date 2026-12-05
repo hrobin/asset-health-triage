@@ -48,26 +48,40 @@
   --font-*: initial;
   --font-sans: InterVariable, system-ui, "Segoe UI", Roboto, sans-serif;
 
+  /*
+   * Text styles from the Fluent 2 web type ramp (fluent2.microsoft.design/typography),
+   * set in Inter. Each style fixes size, line height and weight; the separate
+   * font-weight utilities are removed so weight only comes from a style.
+   */
   --text-*: initial;
-  --text-xs: 12px;
-  --text-xs--line-height: 16px;
-  --text-dense: 13px;
-  --text-dense--line-height: 18px;
-  --text-sm: 14px;
-  --text-sm--line-height: 20px;
-  --text-base: 16px;
-  --text-base--line-height: 24px;
-  --text-lg: 20px;
-  --text-lg--line-height: 28px;
-  --text-xl: 24px;
-  --text-xl--line-height: 32px;
+  --font-weight-*: initial;
+  --text-caption: 12px; /* Fluent 2 Caption 1 */
+  --text-caption--line-height: 16px;
+  --text-caption--font-weight: 400;
+  --text-body: 14px; /* Fluent 2 Body 1 */
+  --text-body--line-height: 20px;
+  --text-body--font-weight: 400;
+  --text-body-strong: 14px; /* Fluent 2 Body 1 Strong */
+  --text-body-strong--line-height: 20px;
+  --text-body-strong--font-weight: 600;
+  --text-subtitle: 16px; /* Fluent 2 Subtitle 2 */
+  --text-subtitle--line-height: 22px;
+  --text-subtitle--font-weight: 600;
+  --text-title: 24px; /* Fluent 2 Title 3 */
+  --text-title--line-height: 32px;
+  --text-title--font-weight: 600;
 
   /* Radius */
   --radius-*: initial;
   --radius-sm: 4px; /* controls, badges */
   --radius-md: 8px; /* cards, panels */
 
-  /* Spacing: Tailwind's default 4px base. Use only 1, 2, 3, 4, 6, 8 (4–32px). */
+  /*
+   * Spacing: Fluent 2 ramp on a 4px base (fluent2.microsoft.design/layout):
+   * 2, 4, 6, 8, 10, 12, 16, 20, 24, 28, 32, 36, 40, 48 = Tailwind 0.5, 1, 1.5, 2,
+   * 2.5, 3, 4, 5, 6, 7, 8, 9, 10, 12. Cards follow Fluent's Card: padding = gap,
+   * 16px (p-4 gap-4) for top-level cards, 12px (p-3 gap-3) for nested cards.
+   */
 }
 
 /*
@@ -84,8 +98,10 @@
     background-color: var(--color-surface-raised);
     color: var(--color-text-primary);
     font-family: var(--font-sans);
-    font-size: var(--text-sm);
-    line-height: var(--text-sm--line-height);
+    /* Default text style: body */
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    font-weight: var(--text-body--font-weight);
   }
 
   /* Focus is always visible: 2px accent ring, 2px offset (ACCESSIBILITY.md). */

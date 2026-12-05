@@ -36,17 +36,17 @@ export function RiskQueue({ risks, selectedId, onOpen, ref }: RiskQueueProps) {
 
   return (
     <section aria-labelledby={headingId} className="flex flex-col rounded-md border border-border bg-surface">
-      <header className="flex flex-col gap-1 border-b border-border px-4 py-3">
-        <h2 id={headingId} className="text-base font-semibold">
+      <header className="flex flex-col gap-1 border-b border-border p-4">
+        <h2 id={headingId} className="text-subtitle">
           Open risks <span className="tabular-nums">({risks.length})</span>
         </h2>
-        <p id={hintId} className="text-xs text-text-secondary">
+        <p id={hintId} className="text-caption text-text-secondary">
           Sorted by severity, then time flagged. Use ↑ ↓ to move, Enter to open.
         </p>
       </header>
 
       {risks.length === 0 ? (
-        <p ref={emptyRef} tabIndex={-1} className="px-4 py-6 text-sm text-text-secondary">
+        <p ref={emptyRef} tabIndex={-1} className="p-4 text-body text-text-secondary">
           No open risks. Monitoring is active; new risks will appear here.
         </p>
       ) : (

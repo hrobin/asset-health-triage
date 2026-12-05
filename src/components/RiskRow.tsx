@@ -40,14 +40,14 @@ export function RiskRow({ risk, selected, onOpen, ref, tabIndex, onFocus }: Risk
     >
       <div className="flex flex-wrap items-center gap-2">
         <SeverityBadge severity={risk.severity} />
-        <span className="asset-id text-sm font-semibold">{risk.assetId}</span>
-        <span className="ml-auto text-xs text-text-secondary tabular-nums">
+        <span className="asset-id text-body-strong">{risk.assetId}</span>
+        <span className="ml-auto text-caption text-text-secondary tabular-nums">
           <VisuallyHidden>Flagged </VisuallyHidden>
           <time dateTime={risk.flaggedAt.toISOString()}>{formatWhen(risk.flaggedAt)}</time>
         </span>
       </div>
-      <p className="text-dense text-text-primary">{risk.issue}</p>
-      <p className="flex items-center gap-1 text-xs text-text-secondary">
+      <p className="text-body text-text-primary">{risk.issue}</p>
+      <p className="flex items-center gap-1 text-caption text-text-secondary tabular-nums">
         <SparkleIcon className="text-ai-text" />
         <span>
           Suggested: {DECISION_LABEL[risk.suggestion.recommendation]} · {formatConfidence(risk.suggestion.confidence)}

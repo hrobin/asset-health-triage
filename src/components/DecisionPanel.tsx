@@ -54,15 +54,15 @@ export function DecisionPanel({ assetName, onDecide }: DecisionPanelProps) {
 
   return (
     <section aria-labelledby={headingId} className="flex flex-col gap-3">
-      <h3 id={headingId} className="text-sm font-semibold">
+      <h3 id={headingId} className="text-body-strong">
         Your decision
       </h3>
 
       <div className="flex flex-col gap-1">
-        <label htmlFor={fieldId} className="text-dense font-medium">
+        <label htmlFor={fieldId} className="text-body-strong">
           Reason
         </label>
-        <p id={hintId} className="text-xs text-text-secondary">
+        <p id={hintId} className="text-caption text-text-secondary">
           Required to reject or escalate. Optional to accept.
         </p>
         <textarea
@@ -76,12 +76,12 @@ export function DecisionPanel({ assetName, onDecide }: DecisionPanelProps) {
           }}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? `${errorId} ${hintId}` : hintId}
-          className={`w-full resize-y rounded-sm bg-surface px-3 py-2 text-sm ${
+          className={`w-full resize-y rounded-sm bg-surface px-3 py-2 text-body ${
             error ? 'border-2 border-text-primary' : 'border border-text-secondary'
           }`}
         />
         {error && (
-          <p id={errorId} className="flex items-center gap-1 text-dense font-semibold text-text-primary">
+          <p id={errorId} className="flex items-center gap-1 text-body-strong text-text-primary">
             <ErrorIcon />
             {error}
           </p>

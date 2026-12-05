@@ -19,7 +19,7 @@ export function Button({ variant = 'secondary', className = '', type = 'button',
   return (
     <button
       type={type}
-      className={`inline-flex items-center justify-center gap-2 rounded-sm text-sm font-medium ${VARIANT[variant]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-sm text-body-strong ${VARIANT[variant]} ${className}`}
       {...props}
     />
   )

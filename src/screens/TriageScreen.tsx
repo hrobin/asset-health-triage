@@ -71,23 +71,24 @@ export function TriageScreen() {
   return (
     <div className="flex min-h-screen flex-col">
       <header className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-border bg-surface px-6 py-3">
-        <h1 className="text-lg font-semibold">Asset Health Triage</h1>
-        <p className="text-dense text-text-secondary">
+        <h1 className="text-title">Asset Health Triage</h1>
+        <p className="text-caption text-text-secondary">
           Overnight risks, {formatDay(now())} · Signed in as {CURRENT_USER}
         </p>
-        <p className="text-xs text-text-secondary sm:ml-auto">
+        <p className="text-caption text-text-secondary sm:ml-auto">
           Prototype: sample data. Work orders and escalations are simulated.
         </p>
       </header>
 
-      <main id="main" className="grid flex-1 items-start gap-6 p-6 lg:grid-cols-5">
+      {/* Fluent 2 spacing: 24px page gutter, 16px between cards. */}
+      <main id="main" className="grid flex-1 items-start gap-4 p-6 lg:grid-cols-5">
         <div className="lg:col-span-2">
           <RiskQueue ref={queueRef} risks={open} selectedId={selected?.id ?? null} onOpen={openRisk} />
         </div>
 
-        <div className="flex min-w-0 flex-col gap-6 lg:col-span-3">
+        <div className="flex min-w-0 flex-col gap-4 lg:col-span-3">
           {confirmation && (
-            <p className="rounded-md border border-text-secondary bg-surface px-4 py-2 text-sm">{confirmation}</p>
+            <p className="rounded-md border border-text-secondary bg-surface px-4 py-2 text-body">{confirmation}</p>
           )}
 
           {selected ? (
@@ -99,30 +100,31 @@ export function TriageScreen() {
               <div className="flex flex-col gap-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <SeverityBadge severity={selected.severity} />
-                  <h2 id="detail-heading" ref={detailHeadingRef} tabIndex={-1} className="text-lg font-semibold">
+                  <h2 id="detail-heading" ref={detailHeadingRef} tabIndex={-1} className="text-subtitle">
                     {selected.assetName}
                     <VisuallyHidden>, {selected.location}</VisuallyHidden>
                   </h2>
                 </div>
-                <p className="text-sm text-text-secondary">{selected.location}</p>
-                <p className="text-sm">{selected.issue}</p>
-                <p className="text-xs text-text-secondary tabular-nums">
+                <p className="text-caption text-text-secondary">{selected.location}</p>
+                <p className="text-body">{selected.issue}</p>
+                <p className="text-caption text-text-secondary tabular-nums">
                   Flagged <time dateTime={selected.flaggedAt.toISOString()}>{formatWhen(selected.flaggedAt)}</time>
                 </p>
               </div>
 
+              {/* Decision sits right under the AI suggestion so Maya can act without scrolling. */}
               <AiSuggestion suggestion={selected.suggestion} />
-              <HealthTile metric={selected.metric} severity={selected.severity} />
-              <TrendChart metric={selected.metric} severity={selected.severity} />
               <DecisionPanel
                 key={selected.id}
                 assetName={selected.assetName}
                 onDecide={(kind, reason) => decide(selected, kind, reason)}
               />
-              <p className="text-xs text-text-secondary">Press Esc to return to the queue.</p>
+              <HealthTile metric={selected.metric} />
+              <TrendChart metric={selected.metric} severity={selected.severity} />
+              <p className="text-caption text-text-secondary">Press Esc to return to the queue.</p>
             </section>
           ) : (
-            <p className="rounded-md border border-border bg-surface p-4 text-sm text-text-secondary">
+            <p className="rounded-md border border-border bg-surface p-4 text-body text-text-secondary">
               {open.length ? 'Select a risk to see its details.' : 'All risks have a decision.'}
             </p>
           )}

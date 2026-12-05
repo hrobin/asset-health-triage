@@ -13,12 +13,12 @@ interface AuditTrailProps {
 export function AuditTrail({ entries, canReopen, onReopen }: AuditTrailProps) {
   const headingId = useId()
   return (
-    <section aria-labelledby={headingId} className="flex flex-col gap-2 rounded-md border border-border bg-surface p-4">
-      <h2 id={headingId} className="text-base font-semibold">
+    <section aria-labelledby={headingId} className="flex flex-col gap-4 rounded-md border border-border bg-surface p-4">
+      <h2 id={headingId} className="text-subtitle">
         Today's decisions
       </h2>
       {entries.length === 0 ? (
-        <p className="text-sm text-text-secondary">No decisions yet today.</p>
+        <p className="text-body text-text-secondary">No decisions yet today.</p>
       ) : (
         <ul className="flex flex-col divide-y divide-border">
           {entries.map((e) => (
