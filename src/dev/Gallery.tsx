@@ -1,4 +1,6 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
+import { RiskQueue } from '../components/RiskQueue'
+import { compareRisks } from '../lib/severity'
 import { Button } from '../components/ui/Button'
 import { SeverityBadge } from '../components/SeverityBadge'
 import { SEVERITIES } from '../lib/severity'
@@ -23,6 +25,12 @@ export function Gallery() {
           <AiSuggestion suggestion={SAMPLE_RISKS[3].suggestion} />
         </div>
       </Section>
+      <Section title="Risk queue (keyboard: Tab in, ↑ ↓ Home End, Enter)">
+        <QueueDemo />
+      </Section>
+      <Section title="Risk queue: empty">
+        <RiskQueue risks={[]} selectedId={null} onOpen={() => {}} />
+      </Section>
       <Section title="Buttons">
         <div className="flex flex-wrap gap-2">
           <Button variant="primary">Accept</Button>
@@ -33,6 +41,13 @@ export function Gallery() {
       </Section>
     </main>
   )
+}
+
+const SORTED = [...SAMPLE_RISKS].sort(compareRisks)
+
+function QueueDemo() {
+  const [selectedId, setSelectedId] = useState<string | null>(SORTED[0].id)
+  return <RiskQueue risks={SORTED} selectedId={selectedId} onOpen={setSelectedId} />
 }
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
