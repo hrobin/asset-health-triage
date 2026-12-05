@@ -3,7 +3,7 @@ import type { Metric, Severity } from '../types/risk'
 import { formatValue, formatWhen, isOutOfRange } from '../lib/format'
 import { Sparkline } from './Sparkline'
 
-/** Current value (mono, tabular, with unit and time taken) + neutral sparkline. */
+/** Current value (tabular-nums, with unit and time taken) + neutral sparkline. */
 export function HealthTile({ metric, severity }: { metric: Metric; severity: Severity }) {
   const headingId = useId()
   const latest = metric.readings[metric.readings.length - 1]
@@ -16,11 +16,11 @@ export function HealthTile({ metric, severity }: { metric: Metric; severity: Sev
         <h3 id={headingId} className="text-xs font-medium text-text-secondary">
           {metric.name}, latest reading
         </h3>
-        <p className="font-mono text-xl font-semibold tabular-nums">{v(latest.value)}</p>
+        <p className="text-xl font-semibold tabular-nums">{v(latest.value)}</p>
         <p className="text-xs text-text-secondary">
           {out ? `${metric.direction === 'above' ? 'Above' : 'Below'} the ${v(metric.threshold)} threshold` : `Within the ${v(metric.threshold)} threshold`}
         </p>
-        <p className="font-mono text-xs text-text-secondary tabular-nums">
+        <p className="text-xs text-text-secondary tabular-nums">
           Taken <time dateTime={latest.takenAt.toISOString()}>{formatWhen(latest.takenAt)}</time>
         </p>
       </div>

@@ -40,8 +40,8 @@ export function RiskRow({ risk, selected, onOpen, ref, tabIndex, onFocus }: Risk
     >
       <div className="flex flex-wrap items-center gap-2">
         <SeverityBadge severity={risk.severity} />
-        <span className="font-mono text-sm font-semibold tabular-nums">{risk.assetId}</span>
-        <span className="ml-auto font-mono text-xs text-text-secondary tabular-nums">
+        <span className="asset-id text-sm font-semibold">{risk.assetId}</span>
+        <span className="ml-auto text-xs text-text-secondary tabular-nums">
           <VisuallyHidden>Flagged </VisuallyHidden>
           <time dateTime={risk.flaggedAt.toISOString()}>{formatWhen(risk.flaggedAt)}</time>
         </span>

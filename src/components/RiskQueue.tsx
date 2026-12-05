@@ -38,7 +38,7 @@ export function RiskQueue({ risks, selectedId, onOpen, ref }: RiskQueueProps) {
     <section aria-labelledby={headingId} className="flex flex-col rounded-md border border-border bg-surface">
       <header className="flex flex-col gap-1 border-b border-border px-4 py-3">
         <h2 id={headingId} className="text-base font-semibold">
-          Open risks <span className="font-mono tabular-nums">({risks.length})</span>
+          Open risks <span className="tabular-nums">({risks.length})</span>
         </h2>
         <p id={hintId} className="text-xs text-text-secondary">
           Sorted by severity, then time flagged. Use ↑ ↓ to move, Enter to open.

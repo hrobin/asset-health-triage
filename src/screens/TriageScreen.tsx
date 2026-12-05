@@ -106,7 +106,7 @@ export function TriageScreen() {
                 </div>
                 <p className="text-sm text-text-secondary">{selected.location}</p>
                 <p className="text-sm">{selected.issue}</p>
-                <p className="font-mono text-xs text-text-secondary tabular-nums">
+                <p className="text-xs text-text-secondary tabular-nums">
                   Flagged <time dateTime={selected.flaggedAt.toISOString()}>{formatWhen(selected.flaggedAt)}</time>
                 </p>
               </div>

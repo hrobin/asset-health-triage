@@ -24,7 +24,7 @@ export function TrendChart({ metric, severity }: { metric: Metric; severity: Sev
   const tyThreshold = y(metric.threshold)
   const right = BOX.width - BOX.right
   const bottom = BOX.height - BOX.bottom
-  const label = { fill: 'var(--color-text-secondary)', fontSize: 12, fontFamily: 'var(--font-mono)' }
+  const label = { fill: 'var(--color-text-secondary)', fontSize: 12 }
 
   return (
     <section aria-labelledby={headingId} className="flex flex-col gap-2 rounded-md border border-border bg-surface p-4">
@@ -39,7 +39,7 @@ export function TrendChart({ metric, severity }: { metric: Metric; severity: Sev
           role="img"
           aria-labelledby={headingId}
           aria-describedby={summaryId}
-          className="h-auto w-full min-w-xl"
+          className="h-auto w-full min-w-xl tabular-nums"
         >
           {/* Y axis: gridlines (decorative) and labeled ticks */}
           <text x={BOX.left} y={14} {...label}>
@@ -118,12 +118,12 @@ export function TrendChart({ metric, severity }: { metric: Metric; severity: Sev
                 <th scope="col" className="py-1 font-medium">Threshold {v(metric.threshold)}</th>
               </tr>
             </thead>
-            <tbody className="font-mono tabular-nums">
+            <tbody className="tabular-nums">
               {readings.map((r) => (
                 <tr key={r.takenAt.getTime()} className="border-b border-border">
                   <td className="py-1 pr-4">{formatDateTime(r.takenAt)}</td>
                   <td className="py-1 pr-4">{v(r.value)}</td>
-                  <td className="py-1 font-sans">
+                  <td className="py-1">
                     {isOutOfRange(metric, r.value) ? `${metric.direction === 'above' ? 'Above' : 'Below'}` : 'Within'}
                   </td>
                 </tr>

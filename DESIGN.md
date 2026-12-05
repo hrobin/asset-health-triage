@@ -39,9 +39,14 @@
 4px scale: 4, 8, 12, 16, 24, 32
 
 ### Type
-- UI: Inter
-- Data (asset IDs, sensor values, timestamps): JetBrains Mono
-- Numbers: tabular-nums everywhere data appears
+- Typeface: Inter for all text, UI and data alike. No monospace font.
+- Numbers: tabular-nums everywhere data appears (sensor values, timestamps,
+  counts, confidence), so digits line up in columns.
+- IDs (asset IDs such as T-114, work order IDs): tabular-nums plus Inter's slashed
+  zero (`zero`) and Disambiguation set (`ss02`), so 0/O and I/l/1 can't be confused.
+  Use the `asset-id` utility.
+- Requires the full Inter build (`inter-ui` package). Google Fonts builds of Inter,
+  including `@fontsource`, strip these features.
 - Sizes: 12 / 13 (dense table) / 14 (body) / 16 / 20 / 24
 - Weights: 400 regular, 500 labels, 600 headings
 
@@ -68,16 +73,16 @@
   - Low confidence (<60%) says so in words, not just the number.
 
 - List row
-  - ID (mono), issue, severity badge, AI confidence, time flagged.
+  - ID (asset-id), issue, severity badge, AI confidence, time flagged (tabular-nums).
   - Selected state: accent border + accent-subtle background, not color alone.
 
 - Health tile
-  - Current value (mono, tabular-nums, with unit) + sparkline trend.
+  - Current value (tabular-nums, with unit) + sparkline trend.
   - Trend line: neutral (slate-600). Threshold: dashed slate line.
   - Severity color appears only on the marker where the value crosses the threshold.
 
 - Audit row
-  - Who, decision, when (timestamp in mono), and "AI followed" or "AI overridden".
+  - Who, decision, when (timestamp in tabular-nums), and "AI followed" or "AI overridden".
 
 ## Data visualization
 - Every chart has a title, labeled axes and units.

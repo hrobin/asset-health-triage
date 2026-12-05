@@ -1,6 +1,6 @@
 @import "tailwindcss";
-@import "@fontsource-variable/inter";
-@import "@fontsource-variable/jetbrains-mono";
+/* Full Inter build: Google Fonts/@fontsource builds strip `zero` and `ss02`. */
+@import "inter-ui/inter-variable-latin.css";
 
 /*
  * Design tokens (DESIGN.md). The default Tailwind palette, font sizes and radii
@@ -44,8 +44,9 @@
   --color-ai-fill: #8b5cf6; /* violet-500 */
 
   /* Type */
-  --font-sans: "Inter Variable", system-ui, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  /* Inter only. Removing the font namespace means `font-mono` doesn't exist. */
+  --font-*: initial;
+  --font-sans: InterVariable, system-ui, "Segoe UI", Roboto, sans-serif;
 
   --text-*: initial;
   --text-xs: 12px;
@@ -67,6 +68,15 @@
   --radius-md: 8px; /* cards, panels */
 
   /* Spacing: Tailwind's default 4px base. Use only 1, 2, 3, 4, 6, 8 (4–32px). */
+}
+
+/*
+ * IDs (T-114, WO-4471): tabular figures, slashed zero and Inter's
+ * Disambiguation set, so 0/O and I/l/1 are distinct.
+ */
+@utility asset-id {
+  font-variant-numeric: tabular-nums slashed-zero;
+  font-feature-settings: "zero" 1, "ss02" 1;
 }
 
 @layer base {
