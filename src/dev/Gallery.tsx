@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { RiskQueue } from '../components/RiskQueue'
+import { DecisionPanel } from '../components/DecisionPanel'
 import { compareRisks } from '../lib/severity'
 import { Button } from '../components/ui/Button'
 import { SeverityBadge } from '../components/SeverityBadge'
@@ -31,6 +32,9 @@ export function Gallery() {
       <Section title="Risk queue: empty">
         <RiskQueue risks={[]} selectedId={null} onOpen={() => {}} />
       </Section>
+      <Section title="Decision panel (try Reject with no reason)">
+        <DecisionDemo />
+      </Section>
       <Section title="Buttons">
         <div className="flex flex-wrap gap-2">
           <Button variant="primary">Accept</Button>
@@ -48,6 +52,19 @@ const SORTED = [...SAMPLE_RISKS].sort(compareRisks)
 function QueueDemo() {
   const [selectedId, setSelectedId] = useState<string | null>(SORTED[0].id)
   return <RiskQueue risks={SORTED} selectedId={selectedId} onOpen={setSelectedId} />
+}
+
+function DecisionDemo() {
+  const [last, setLast] = useState('No decision yet.')
+  return (
+    <div className="flex flex-col gap-3">
+      <DecisionPanel
+        assetName="Transformer T-114"
+        onDecide={(kind, reason) => setLast(`Decided: ${kind}${reason ? `, reason: ${reason}` : ''}`)}
+      />
+      <p className="text-xs text-text-secondary">{last}</p>
+    </div>
+  )
 }
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
