@@ -1,1 +1,134 @@
 @import "tailwindcss";
+/* Full Inter build: Google Fonts/@fontsource builds strip `zero` and `ss02`. */
+@import "inter-ui/inter-variable-latin.css";
+
+/*
+ * Design tokens (DESIGN.md). The default Tailwind palette, font sizes and radii
+ * are removed, so only these tokens exist as utilities. Hex values are the
+ * Tailwind palette colors DESIGN.md names; contrast was checked per pair.
+ */
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+
+  /* Neutrals */
+  --color-surface: #ffffff; /* white */
+  --color-surface-raised: #f8fafc; /* slate-50 */
+  --color-border: #e2e8f0; /* slate-200: decorative dividers only (1.23:1) */
+  --color-text-primary: #0f172a; /* slate-900 */
+  --color-text-secondary: #475569; /* slate-600: also form-field outlines (7.58:1) */
+
+  /* Accent */
+  --color-accent: #0f766e; /* teal-700 */
+  --color-accent-subtle: #f0fdfa; /* teal-50 */
+
+  /* Severity: reserved for communicating severity only.
+     *-fill values are under 3:1 on white except critical; use them only on
+     chart markers, always outlined with the matching *-text token. */
+  --color-sev-critical-text: #b91c1c; /* red-700 */
+  --color-sev-critical-bg: #fef2f2; /* red-50 */
+  --color-sev-critical-fill: #dc2626; /* red-600 */
+  --color-sev-high-text: #c2410c; /* orange-700 */
+  --color-sev-high-bg: #fff7ed; /* orange-50 */
+  --color-sev-high-fill: #f97316; /* orange-500 */
+  --color-sev-medium-text: #92400e; /* amber-800 */
+  --color-sev-medium-bg: #fffbeb; /* amber-50 */
+  --color-sev-medium-fill: #fbbf24; /* amber-400 */
+  --color-sev-low-text: #334155; /* slate-700 */
+  --color-sev-low-bg: #f1f5f9; /* slate-100 */
+  --color-sev-low-fill: #94a3b8; /* slate-400 */
+
+  /* AI-generated content only */
+  --color-ai-text: #6d28d9; /* violet-700 */
+  --color-ai-bg: #f5f3ff; /* violet-50 */
+  --color-ai-fill: #8b5cf6; /* violet-500 */
+
+  /* Type */
+  /* Inter only. Removing the font namespace means `font-mono` doesn't exist. */
+  --font-*: initial;
+  --font-sans: InterVariable, system-ui, "Segoe UI", Roboto, sans-serif;
+
+  /*
+   * Text styles from the Fluent 2 web type ramp (fluent2.microsoft.design/typography),
+   * set in Inter. Each style fixes size, line height and weight; the separate
+   * font-weight utilities are removed so weight only comes from a style.
+   */
+  --text-*: initial;
+  --font-weight-*: initial;
+  --text-caption: 12px; /* Fluent 2 Caption 1 */
+  --text-caption--line-height: 16px;
+  --text-caption--font-weight: 400;
+  --text-caption-strong: 12px; /* Fluent 2 Caption 1 Strong */
+  --text-caption-strong--line-height: 16px;
+  --text-caption-strong--font-weight: 600;
+  --text-body: 14px; /* Fluent 2 Body 1 */
+  --text-body--line-height: 20px;
+  --text-body--font-weight: 400;
+  --text-body-strong: 14px; /* Fluent 2 Body 1 Strong */
+  --text-body-strong--line-height: 20px;
+  --text-body-strong--font-weight: 600;
+  --text-body-bold: 14px; /* Body 1 at Fluent fontWeightBold; exploration: queue row asset name */
+  --text-body-bold--line-height: 20px;
+  --text-body-bold--font-weight: 700;
+  --text-subtitle: 16px; /* Fluent 2 Subtitle 2 */
+  --text-subtitle--line-height: 22px;
+  --text-subtitle--font-weight: 600;
+  --text-title: 24px; /* Fluent 2 Title 3 */
+  --text-title--line-height: 32px;
+  --text-title--font-weight: 600;
+
+  /* Radius */
+  --radius-*: initial;
+  --radius-sm: 4px; /* controls, badges */
+  --radius-md: 8px; /* cards, panels */
+
+  /*
+   * Spacing: Fluent 2 ramp on a 4px base (fluent2.microsoft.design/layout):
+   * 2, 4, 6, 8, 10, 12, 16, 20, 24, 28, 32, 36, 40, 48 = Tailwind 0.5, 1, 1.5, 2,
+   * 2.5, 3, 4, 5, 6, 7, 8, 9, 10, 12. Cards follow Fluent's Card: padding = gap,
+   * 16px (p-4 gap-4) for top-level cards, 12px (p-3 gap-3) for nested cards.
+   */
+}
+
+/*
+ * IDs (T-114, WO-4471): tabular figures, slashed zero and Inter's
+ * Disambiguation set, so 0/O and I/l/1 are distinct.
+ */
+@utility asset-id {
+  font-variant-numeric: tabular-nums slashed-zero;
+  font-feature-settings: "zero" 1, "ss02" 1;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-surface-raised);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    /* Default text style: body */
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    font-weight: var(--text-body--font-weight);
+  }
+
+  /* Focus is always visible: 2px accent ring, 2px offset (ACCESSIBILITY.md). */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  /* Keep focused items clear of the viewport edge when scrolled into view. */
+  :focus {
+    scroll-margin-block: 32px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

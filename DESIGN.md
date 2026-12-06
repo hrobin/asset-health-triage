@@ -35,15 +35,39 @@
 - ai: violet-700 text / violet-50 background / violet-500 fill / sparkle icon
 - Violet is used only for AI-generated content.
 
-### Spacing
-4px scale: 4, 8, 12, 16, 24, 32
+### Spacing (based on Fluent 2)
+Based on the Fluent 2 spacing ramp (fluent2.microsoft.design/layout): 4px base unit.
+- Ramp: 2, 4, 6, 8, 10, 12, 16, 20, 24, 28, 32, 36, 40, 48 (Fluent `size20`–`size480`).
+  2, 6 and 10 are only for nudging icons into alignment, as Fluent intends.
+- Cards follow Fluent 2's Card: padding equals the gap between its children.
+  - Top-level cards (queue, risk detail, audit trail): large, 16px padding and gap.
+  - Cards nested in a card (AI suggestion, health tile, trend chart): medium, 12px.
+- Within a group (a title and its metadata): 4px. Between controls: 8px.
+- List rows: 12px horizontal, 8px vertical.
+- Page: 24px gutter, 16px between cards.
 
-### Type
-- UI: Inter
-- Data (asset IDs, sensor values, timestamps): JetBrains Mono
-- Numbers: tabular-nums everywhere data appears
-- Sizes: 12 / 13 (dense table) / 14 (body) / 16 / 20 / 24
-- Weights: 400 regular, 500 labels, 600 headings
+### Type (based on Fluent 2)
+Based on the Fluent 2 web type ramp (fluent2.microsoft.design/typography), with Fluent's
+sizes, line heights and weights, set in Inter instead of Segoe UI. Every text element
+uses one of these six styles; there are no other sizes or weights.
+
+| Style | Fluent 2 style | Size / line height | Weight | Use for |
+|---|---|---|---|---|
+| title | Title 3 | 24 / 32 | 600 | Page title; the key reading in the health tile |
+| subtitle | Subtitle 2 | 16 / 22 | 600 | Card titles (Open risks, the asset name, Today's decisions) |
+| body-strong | Body 1 Strong | 14 / 20 | 600 | Section headings inside cards, form labels, asset IDs in rows, buttons, error messages |
+| body | Body 1 | 14 / 20 | 400 | Row text, issue, AI recommendation and reason, confirmations, empty states, inputs |
+| caption-strong | Caption 1 Strong | 12 / 16 | 600 | Short labels that need emphasis at caption size: severity badges, the "Suggested" tag, "AI followed/overridden" chips, data table headers |
+| caption | Caption 1 | 12 / 16 | 400 | Metadata (times, location, hints), chart labels, data table cells |
+
+- Typeface: Inter for all text, UI and data alike. No monospace font.
+- Numbers: tabular-nums everywhere data appears (sensor values, timestamps,
+  counts, confidence), so digits line up in columns.
+- IDs (asset IDs such as T-114, work order IDs): tabular-nums plus Inter's slashed
+  zero (`zero`) and Disambiguation set (`ss02`), so 0/O and I/l/1 can't be confused.
+  Use the `asset-id` utility.
+- Requires the full Inter build (`inter-ui` package). Google Fonts builds of Inter,
+  including `@fontsource`, strip these features.
 
 ### Radius
 4px (controls, badges), 8px (cards, panels)
@@ -68,16 +92,17 @@
   - Low confidence (<60%) says so in words, not just the number.
 
 - List row
-  - ID (mono), issue, severity badge, AI confidence, time flagged.
+  - ID (asset-id), issue, severity badge, AI confidence, time flagged (tabular-nums).
   - Selected state: accent border + accent-subtle background, not color alone.
 
 - Health tile
-  - Current value (mono, tabular-nums, with unit) + sparkline trend.
+  - Current value (title style, tabular-nums, with unit), threshold status and when it
+    was taken. No sparkline: the trend chart covers the trend.
   - Trend line: neutral (slate-600). Threshold: dashed slate line.
   - Severity color appears only on the marker where the value crosses the threshold.
 
 - Audit row
-  - Who, decision, when (timestamp in mono), and "AI followed" or "AI overridden".
+  - Who, decision, when (timestamp in tabular-nums), and "AI followed" or "AI overridden".
 
 ## Data visualization
 - Every chart has a title, labeled axes and units.
