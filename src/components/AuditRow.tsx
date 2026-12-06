@@ -1,6 +1,7 @@
 import type { AuditEntry } from '../types/risk'
 import { DECISION_PAST, formatWhen } from '../lib/format'
 import { Button } from './ui/Button'
+import { Tag } from './ui/Tag'
 
 /** Who, decision, when (tabular-nums), and whether the AI suggestion was followed. */
 export function AuditRow({ entry, onReopen }: { entry: AuditEntry; onReopen?: (riskId: string) => void }) {
@@ -17,9 +18,7 @@ export function AuditRow({ entry, onReopen }: { entry: AuditEntry; onReopen?: (r
           {DECISION_PAST[entry.kind]} by {entry.decidedBy}
         </span>
         {entry.kind !== 'reopen' && (
-          <span className="rounded-sm border border-text-secondary px-1 text-caption-strong text-text-secondary">
-            {followed ? 'AI followed' : 'AI overridden'}
-          </span>
+          <Tag>{followed ? 'AI followed' : 'AI overridden'}</Tag>
         )}
         {entry.workOrderId && <span className="asset-id text-caption text-text-secondary">{entry.workOrderId}</span>}
         {onReopen && (
