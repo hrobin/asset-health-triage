@@ -28,4 +28,5 @@ VOICE.md (the shared system).
 ## Workflow
 - Work on a branch, never directly on main.
 - Commit in small steps with clear messages.
+- Before opening a PR that changes UI text, run the voice-review skill and add its findings to the PR description.
 - Open a pull request for review when done.
