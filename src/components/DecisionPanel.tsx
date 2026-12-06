@@ -28,8 +28,8 @@ interface DecisionPanelProps {
 
 /**
  * Accept (primary), Reject and Escalate (secondary). A reason is required to
- * reject or escalate. Errors are neutral (icon + border + text, no severity
- * color), linked to the field, and focus moves to the field.
+ * reject or escalate. Errors are neutral (icon + thick border-strong outline +
+ * text, no severity color), linked to the field, and focus moves to the field.
  * Render with key={risk.id} so the reason resets per risk.
  */
 export function DecisionPanel({ assetName, onDecide }: DecisionPanelProps) {
@@ -77,7 +77,7 @@ export function DecisionPanel({ assetName, onDecide }: DecisionPanelProps) {
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? `${errorId} ${hintId}` : hintId}
           className={`w-full resize-y rounded-sm bg-surface px-3 py-2 text-body ${
-            error ? 'border-2 border-text-primary' : 'border border-text-secondary'
+            error ? 'border-2 border-border-strong' : 'border border-border-strong'
           }`}
         />
         {error && (
