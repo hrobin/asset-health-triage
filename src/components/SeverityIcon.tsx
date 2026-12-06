@@ -22,13 +22,13 @@ const MEDIUM_OUTLINE = 'M8 2.6 14.4 13.65H1.6z'
  * with "i". Always drawn in the severity text token, and always shown with its
  * label as one unit (see SeverityBadge): never a severity icon alone.
  */
-export function SeverityIcon({ severity, className = '' }: { severity: Severity; className?: string }) {
+export function SeverityIcon({ severity, small = false }: { severity: Severity; small?: boolean }) {
   return (
     <svg
       viewBox="0 0 16 16"
       aria-hidden="true"
       focusable="false"
-      className={`size-4 shrink-0 ${SEVERITY[severity].iconClass} ${className}`}
+      className={`${small ? 'size-3' : 'size-4'} shrink-0 ${SEVERITY[severity].iconClass}`}
     >
       {severity === 'low' && (
         <>
