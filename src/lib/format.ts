@@ -45,9 +45,7 @@ export function isLowConfidence(confidence: number): boolean {
 
 /** "91% confidence" or "Low confidence (54%)" */
 export function formatConfidence(confidence: number): string {
-  return isLowConfidence(confidence)
-    ? `Low confidence (${confidence}%)`
-    : `${confidence}% confidence`
+  return isLowConfidence(confidence) ? `Low confidence (${confidence}%)` : `${confidence}% confidence`
 }
 
 export const DECISION_LABEL: Record<DecisionKind, string> = {
@@ -103,7 +101,9 @@ export function summarizeTrend(metric: Metric): string {
     return further ? b : a
   })
   if (peak !== last && isOutOfRange(metric, peak.value)) {
-    parts.push(`It ${metric.direction === 'below' ? 'dropped' : 'peaked'} at ${v(peak.value)} on ${formatDay(peak.takenAt)}.`)
+    parts.push(
+      `It ${metric.direction === 'below' ? 'dropped' : 'peaked'} at ${v(peak.value)} on ${formatDay(peak.takenAt)}.`,
+    )
   }
 
   const crossings = thresholdCrossings(metric)
