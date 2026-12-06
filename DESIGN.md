@@ -19,6 +19,7 @@ use the same semantic names.
 ### Neutrals
 - surface: white
 - surface-raised: slate-50
+- surface-sunken: slate-100 (neutral tag background)
 - border: slate-200 (dividers and card edges only)
 - border-strong: form field outlines (must meet 3:1 against its background)
 - text-primary: slate-900
@@ -58,7 +59,9 @@ Fluent 2 spacing ramp (2–48px), bound to variables.
 - 4: inside a group (label to value, title to subtitle)
 - 8: between closely related items (icon to text)
 - 12: between groups or sections
-- 16: card and panel padding
+- 16: card padding
+- 24: detail pane padding
+- 32: page padding
 Rule: space inside a group is always smaller than space between groups.
 
 ### Type
@@ -88,9 +91,10 @@ text, instance swap) and slots for flexible content.
   - Never severity colors on buttons.
 
 - Tag
-  - Small label for an item's source or status, e.g. "Standard", "Added by you".
-  - Neutral: outlined, text-secondary.
-  - AI: violet tokens with sparkle; default text "Suggested".
+  - Small label for an item's source or status. No border, caption (regular) text.
+  - No tag means a standard procedure. Never show a "Standard" tag.
+  - Neutral: surface-sunken background, text-secondary (e.g. "AI followed").
+  - AI: ai background, sparkle, ai text; "Suggested", only on actions the AI proposed.
 
 - Severity badge
   - Icon and label are always one unit: never show a severity icon alone,
@@ -119,19 +123,49 @@ text, instance swap) and slots for flexible content.
   - States: default, hover, selected (accent border + accent-subtle background,
     not color alone).
   - No chevron when the detail opens on the same page.
+  - Action rows: title "Action · Asset ID"; secondary line
+    "[Inline severity badge] High impact · Mercy Hospital, no backup".
+    The impact level word is text-primary; the detail is text-secondary.
+    Trailing: the AI "Suggested" tag only on AI-proposed actions.
+  - Order: urgency tier (severity × impact, see PRODUCT.md), then severity,
+    then standard procedures before AI suggestions, then time flagged.
 
 - Card
-  - Container that groups related content: header (title), content slot, footer.
+  - Container that groups related content: header (title), content slot,
+    footer slot.
   - Booleans: Show header, Show footer.
   - Content slot preferred instances: Label + value, Divider, AI suggestion,
     charts.
   - Padding 16, section gap 12, radius md, surface fill, border stroke.
 
-- AI suggestion block
-  - ai background, sparkle icon, label "Suggested".
-  - Always shows: the recommendation, confidence (%), reason ("Based on…"),
-    and track record where available ("right 9 of 10 times here").
+- Detail pane
+  - The selected item as a mini page beside its list, not a card: about 520px
+    wide, full height, no card border, a divider on its left edge, padding 24.
+  - Header: action title, asset and location, and the decision buttons at the
+    top right (Accept primary, Reject secondary, Escalate ghost). The reason
+    field sits under the header; required to reject or escalate.
+  - Sections separated by dividers, each with a heading and label/value pairs
+    in a two-column grid:
+    1. Why it's first (or "Why it's third of 8"): severity badge (Default),
+       impact, and one line explaining the ranking.
+    2. If you accept: work order crew, due date, procedure.
+    3. Evidence: trend chart against the threshold, date above threshold,
+       last sample.
+    4. AI view, only when there is one: likely cause, confidence, track record.
+  - Only three text treatments: section headings (body-strong, text-primary),
+    labels (caption, text-secondary), values (body, text-primary). Severity and
+    AI keep their own colors.
+  - Adds what the row can't; never repeats the row.
+
+- AI view (detail pane section)
+  - Heading "AI view" with the violet sparkle; announced as AI-generated.
+  - Always shows likely cause, confidence (%) and track record where
+    available ("Right 9 of 10 times here").
   - Low confidence (<60%) says so in words, not just the number.
+
+- Trend card
+  - Title, today's numbers on the left (label above value), chart on the
+    right. 680px wide on the Morning triage page.
 
 - Trend tile
   - Current value (tabular-nums, with unit and time measured) + trend line.
