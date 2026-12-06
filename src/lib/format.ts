@@ -86,6 +86,10 @@ export function summarizeTrend(metric: Metric): string {
   const last = readings[readings.length - 1]
   const v = (n: number) => formatValue(n, unit, decimals)
   const days = Math.round((last.takenAt.getTime() - first.takenAt.getTime()) / 86_400_000) + 1
+  if (metric.threshold === undefined) {
+    const values = readings.map((r) => r.value)
+    return `${name} went from ${v(first.value)} to ${v(last.value)} over ${days} days, ranging from ${v(Math.min(...values))} to ${v(Math.max(...values))}.`
+  }
   const change = last.value - first.value
   const steady = Math.abs(change) < 10 ** -decimals * 5
   const parts = [
@@ -102,7 +106,6 @@ export function summarizeTrend(metric: Metric): string {
     parts.push(`It ${metric.direction === 'below' ? 'dropped' : 'peaked'} at ${v(peak.value)} on ${formatDay(peak.takenAt)}.`)
   }
 
-  if (metric.threshold === undefined) return parts.join(' ')
   const crossings = thresholdCrossings(metric)
   const threshold = v(metric.threshold)
   if (crossings.length === 0) {

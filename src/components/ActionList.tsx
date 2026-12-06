@@ -13,6 +13,7 @@ interface ActionListProps {
   actions: Action[]
   selectedId: string | null
   onOpen: (id: string) => void
+  title?: string
   ref?: Ref<ActionListHandle>
 }
 
@@ -20,7 +21,13 @@ interface ActionListProps {
  * Action list as a listbox with a roving tabindex: Tab reaches the list once,
  * ↑/↓/Home/End move between rows, Enter or Space opens the focused row.
  */
-export function ActionList({ actions, selectedId, onOpen, ref }: ActionListProps) {
+export function ActionList({
+  actions,
+  selectedId,
+  onOpen,
+  title = 'Actions ordered by severity and impact',
+  ref,
+}: ActionListProps) {
   const headingId = useId()
   const hintId = useId()
   const emptyRef = useRef<HTMLParagraphElement>(null)
@@ -40,7 +47,7 @@ export function ActionList({ actions, selectedId, onOpen, ref }: ActionListProps
     <section aria-labelledby={headingId} className="flex flex-col gap-3 rounded-md border border-border bg-surface p-4">
       <div className="flex flex-col gap-1">
         <h2 id={headingId} className="text-subtitle">
-          Actions ordered by severity and impact
+          {title}
         </h2>
         <p id={hintId} className="text-caption text-text-secondary">
           Use ↑ ↓ to move, Enter to open.

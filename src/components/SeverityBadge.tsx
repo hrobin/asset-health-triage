@@ -1,4 +1,4 @@
-import type { Severity } from '../types/risk'
+import type { Severity } from '../types/action'
 import { SEVERITY } from '../lib/severity'
 import { SeverityIcon } from './SeverityIcon'
 import { VisuallyHidden } from './ui/VisuallyHidden'

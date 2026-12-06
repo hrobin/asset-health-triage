@@ -1,5 +1,4 @@
 import type { Severity } from '../types/action'
-import type { Risk } from '../types/risk'
 
 interface SeverityStyle {
   label: string
@@ -51,8 +50,3 @@ export const SEVERITY: Record<Severity, SeverityStyle> = {
 }
 
 export const SEVERITIES: Severity[] = ['critical', 'high', 'medium', 'low']
-
-/** Queue order: most severe first, then longest waiting (earliest flagged) first. */
-export function compareRisks(a: Risk, b: Risk): number {
-  return SEVERITY[a.severity].rank - SEVERITY[b.severity].rank || a.flaggedAt.getTime() - b.flaggedAt.getTime()
-}

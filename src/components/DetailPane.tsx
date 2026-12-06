@@ -11,7 +11,8 @@ import {
   thresholdCrossings,
 } from '../lib/format'
 import { IMPACT_LABEL } from '../lib/urgency'
-import { DecisionButtons, ReasonField, useDecision } from './Decision'
+import { useDecision } from '../hooks/useDecision'
+import { DecisionButtons, ReasonField } from './Decision'
 import { SeverityBadge } from './SeverityBadge'
 import { SparkleIcon } from './SparkleIcon'
 import { TrendChart } from './TrendChart'
@@ -98,10 +99,10 @@ export function DetailPane({ action, position, total, onDecide, onEscape, headin
         </Pair>
       </Section>
 
-      <Section title="Evidence">
-        <div className="col-span-2">
-          <TrendChart metric={metric} severity={action.severity} headingLevel={4} height={200} />
-        </div>
+      <Section
+        title="Evidence"
+        lead={<TrendChart metric={metric} severity={action.severity} headingLevel={4} height={200} />}
+      >
         <ThresholdPair metric={metric} />
         <Pair label="Last sample">
           <span className="tabular-nums">
@@ -137,15 +138,14 @@ export function DetailPane({ action, position, total, onDecide, onEscape, headin
   )
 }
 
-function Section({ title, children }: { title: ReactNode; children: ReactNode }) {
-  const id = useId()
+/** A pane section: divider, heading, optional lead content (e.g. a chart), then label/value pairs. */
+function Section({ title, lead, children }: { title: ReactNode; lead?: ReactNode; children: ReactNode }) {
   return (
-    <section aria-labelledby={id} className="flex flex-col gap-3 border-t border-border py-6 last:pb-0">
-      <h3 id={id} className="flex items-center gap-1 text-body-strong text-text-primary">
-        {title}
-      </h3>
+    <div className="flex flex-col gap-3 border-t border-border py-6 last:pb-0">
+      <h3 className="flex items-center gap-1 text-body-strong text-text-primary">{title}</h3>
+      {lead}
       <dl className="grid grid-cols-2 gap-x-4 gap-y-3">{children}</dl>
-    </section>
+    </div>
   )
 }
 

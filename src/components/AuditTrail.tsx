@@ -1,12 +1,12 @@
 import { useId } from 'react'
-import type { AuditEntry } from '../types/risk'
+import type { AuditEntry } from '../types/action'
 import { AuditRow } from './AuditRow'
 
 interface AuditTrailProps {
   /** Newest first. */
   entries: AuditEntry[]
   canReopen: (entry: AuditEntry) => boolean
-  onReopen: (riskId: string) => void
+  onReopen: (actionId: string) => void
 }
 
 /** Today's decisions. Append-only: reopening adds an entry rather than removing one. */
