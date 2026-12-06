@@ -1,4 +1,4 @@
-import type { Metric } from '../types/risk'
+import type { Metric } from '../types/action'
 
 export interface Box {
   width: number
@@ -26,7 +26,8 @@ export function niceTicks(min: number, max: number, count = 4) {
 
 /** Scales for a metric's readings and threshold inside a box, on round ticks. */
 export function scaleFor(metric: Metric, box: Box) {
-  const values = [...metric.readings.map((r) => r.value), metric.threshold]
+  const values = metric.readings.map((r) => r.value)
+  if (metric.threshold !== undefined) values.push(metric.threshold)
   const { lo, hi, ticks, decimals } = niceTicks(Math.min(...values), Math.max(...values))
   const n = metric.readings.length
   const innerW = box.width - box.left - box.right

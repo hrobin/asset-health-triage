@@ -1,15 +1,27 @@
-# Design system: Asset Health Triage
+# Design system
+
+A reusable system for AI-assisted operational products. Product-specific context
+lives in each product's PRODUCT.md. Accessibility rules: ACCESSIBILITY.md.
+Voice and tone: VOICE.md.
+
+Foundations: type ramp and spacing scale from Fluent 2; severity indicator
+approach informed by Carbon's status indicator pattern.
 
 ## Theme and density
 - Light theme (dark theme = future work, for control-room use)
-- Compact density: built for scanning dozens of rows
+- Compact density: built for scanning dense, real data
 
 ## Tokens (use these only, never hardcoded values)
+Tokens are two-tier: primitives (raw Tailwind colors, hidden from pickers) and
+semantic tokens (named by role, scoped to fill, text or stroke). Design and code
+use the same semantic names.
 
 ### Neutrals
 - surface: white
 - surface-raised: slate-50
-- border: slate-200
+- surface-sunken: slate-100 (neutral tag background)
+- border: slate-200 (dividers and card edges only)
+- border-strong: form field outlines (must meet 3:1 against its background)
 - text-primary: slate-900
 - text-secondary: slate-600
 
@@ -18,98 +30,168 @@
 - accent-subtle: teal-50 (selected row background)
 
 ### Severity (text / badge background / fill / icon)
-- critical: red-700 / red-50 / red-600 / filled octagon "!"
-- high: orange-700 / orange-50 / orange-500 / filled triangle "!"
-- medium: amber-800 / amber-50 / amber-400 (with darker outline in charts) / diamond
-- low: slate-700 / slate-100 / slate-400 / outlined circle "i"
+- critical: red-700 / red-50 / red-600 / filled octagon with "!"
+- high: orange-700 / orange-50 / orange-500 / filled triangle with "!"
+- medium: amber-800 / amber-100 / amber-400 / outlined triangle with "!"
+- low: slate-700 / slate-100 / slate-400 / outlined circle with "i"
+Medium uses a yellow badge background (amber-100) with dark text and icon, so it
+reads as yellow, never as red or brown. Icons always use the text token.
+Verify contrast for every pair with a checker.
 
 ### Severity palette is reserved
 - Severity tokens are used ONLY to show severity.
-- Never use them for buttons, links, accents, selection, branding, charts of
-  non-severity data, or decoration.
+- Never use them for buttons, links, accents, selection, branding, errors,
+  charts of non-severity data, or decoration.
 - No other palette may reuse or approximate these hues (no other reds, oranges, ambers).
 - If something isn't communicating severity, it can't use a severity color.
 - Never use yellow or amber as text color.
 
-### AI suggestion
+### AI
 - ai: violet-700 text / violet-50 background / violet-500 fill / sparkle icon
 - Violet is used only for AI-generated content.
 
-### Spacing (based on Fluent 2)
-Based on the Fluent 2 spacing ramp (fluent2.microsoft.design/layout): 4px base unit.
-- Ramp: 2, 4, 6, 8, 10, 12, 16, 20, 24, 28, 32, 36, 40, 48 (Fluent `size20`–`size480`).
-  2, 6 and 10 are only for nudging icons into alignment, as Fluent intends.
-- Cards follow Fluent 2's Card: padding equals the gap between its children.
-  - Top-level cards (queue, risk detail, audit trail): large, 16px padding and gap.
-  - Cards nested in a card (AI suggestion, health tile, trend chart): medium, 12px.
-- Within a group (a title and its metadata): 4px. Between controls: 8px.
-- List rows: 12px horizontal, 8px vertical.
-- Page: 24px gutter, 16px between cards.
+### Errors (form validation)
+- Errors are neutral, never red (red is reserved for severity):
+  text-primary + error icon + thick border-strong outline + message text.
 
-### Type (based on Fluent 2)
-Based on the Fluent 2 web type ramp (fluent2.microsoft.design/typography), with Fluent's
-sizes, line heights and weights, set in Inter instead of Segoe UI. Every text element
-uses one of these six styles; there are no other sizes or weights.
+### Spacing
+Fluent 2 spacing ramp (2–48px), bound to variables.
+- 4: inside a group (label to value, title to subtitle)
+- 8: between closely related items (icon to text)
+- 12: between groups or sections
+- 16: card padding
+- 24: detail pane padding
+- 32: page padding
+Rule: space inside a group is always smaller than space between groups.
 
-| Style | Fluent 2 style | Size / line height | Weight | Use for |
-|---|---|---|---|---|
-| title | Title 3 | 24 / 32 | 600 | Page title; the key reading in the health tile |
-| subtitle | Subtitle 2 | 16 / 22 | 600 | Card titles (Open risks, the asset name, Today's decisions) |
-| body-strong | Body 1 Strong | 14 / 20 | 600 | Section headings inside cards, form labels, asset IDs in rows, buttons, error messages |
-| body | Body 1 | 14 / 20 | 400 | Row text, issue, AI recommendation and reason, confirmations, empty states, inputs |
-| caption-strong | Caption 1 Strong | 12 / 16 | 600 | Short labels that need emphasis at caption size: severity badges, the "Suggested" tag, "AI followed/overridden" chips, data table headers |
-| caption | Caption 1 | 12 / 16 | 400 | Metadata (times, location, hints), chart labels, data table cells |
-
-- Typeface: Inter for all text, UI and data alike. No monospace font.
-- Numbers: tabular-nums everywhere data appears (sensor values, timestamps,
-  counts, confidence), so digits line up in columns.
-- IDs (asset IDs such as T-114, work order IDs): tabular-nums plus Inter's slashed
-  zero (`zero`) and Disambiguation set (`ss02`), so 0/O and I/l/1 can't be confused.
-  Use the `asset-id` utility.
-- Requires the full Inter build (`inter-ui` package). Google Fonts builds of Inter,
-  including `@fontsource`, strip these features.
+### Type
+- Font: Inter for all text. No monospace.
+- Numbers: tabular-nums wherever data appears.
+- Asset IDs: Inter's slashed zero and disambiguation features, so 0/O and 1/l/I
+  are distinct.
+- Text styles follow Fluent 2's type ramp and line heights:
+  caption, caption-strong, body, body-strong, body-bold, subtitle, title.
+- Every text layer uses a text style; no one-off sizes.
 
 ### Radius
-4px (controls, badges), 8px (cards, panels)
+- sm: 4px (controls, badges, tags)
+- md: 8px (cards, panels)
+
+### Focus
+- 2px accent ring with 2px offset on every interactive element.
 
 ## Components (when to use each)
+Build with small, composable components. Use component properties (boolean,
+text, instance swap) and slots for flexible content.
 
 - Button
-  - Primary: accent fill, white text. One per view, the main action.
-  - Secondary: white with border, text-primary. Supporting actions.
-  - Ghost: text only. Low-emphasis actions (e.g., "View history").
-  - Decision buttons: Accept (primary), Reject (secondary), Escalate (secondary).
-    Never severity colors on buttons.
+  - Primary, Secondary, Ghost × sizes S / M / L × states default, hover,
+    focus, disabled. Optional leading icon.
+  - Primary: one per view, the main action.
+  - Never severity colors on buttons.
+
+- Tag
+  - Small label for an item's source or status. No border, caption (regular) text.
+  - No tag means a standard procedure. Never show a "Standard" tag.
+  - Neutral: surface-sunken background, text-secondary (e.g. "AI followed").
+  - AI: ai background, sparkle, ai text; "Suggested", only on actions the AI proposed.
 
 - Severity badge
-  - Always icon + label + color, using the severity tokens
-    (e.g., critical = red-700 text on red-50, filled octagon "!", label "Critical").
+  - Icon and label are always one unit: never show a severity icon alone,
+    and never separate the label from its icon.
+  - Uses the severity tokens and standard shapes (octagon, filled triangle,
+    outlined triangle, circle).
   - Same size and shape for all levels; only icon, label and color change.
+  - Two styles:
+    - Default: icon + label on the severity background. Use in detail views.
+    - Inline (Carbon's shape indicator pattern): 12px shape before the label,
+      label in caption-strong using the severity text token, no background.
+      Use in list rows and action rows.
+  - In list rows, the Inline badge sits at the start of the secondary line,
+    followed by the impact, vertically centered with the impact text.
 
-- AI suggestion block
-  - ai background, sparkle icon, label "Suggested".
-  - Always shows: the recommendation, confidence (%), and the reason ("Based on…").
-  - Low confidence (<60%) says so in words, not just the number.
+- Text field
+  - Vertical stack: label, input, helper text. Input or textarea.
+  - States: default, focus, error (neutral error styling), disabled.
+
+- Label + value
+  - Caption label with its value, for facts like "Customers served: 8,000".
+  - Vertical or horizontal layout.
 
 - List row
-  - ID (asset-id), issue, severity badge, AI confidence, time flagged (tabular-nums).
-  - Selected state: accent border + accent-subtle background, not color alone.
+  - Leading slot, content (title + secondary line), trailing slot.
+  - States: default, hover, selected (accent border + accent-subtle background,
+    not color alone).
+  - No chevron when the detail opens on the same page.
+  - Action rows: title "Action · Asset ID"; secondary line
+    "[Inline severity badge] High impact · Mercy Hospital, no backup".
+    The impact level word is text-primary; the detail is text-secondary.
+    Trailing: the AI "Suggested" tag only on AI-proposed actions.
+  - Order: urgency tier (severity × impact, see PRODUCT.md), then severity,
+    then standard procedures before AI suggestions, then time flagged.
 
-- Health tile
-  - Current value (title style, tabular-nums, with unit), threshold status and when it
-    was taken. No sparkline: the trend chart covers the trend.
+- Card
+  - Container that groups related content: header (title), content slot,
+    footer slot.
+  - Booleans: Show header, Show footer.
+  - Content slot preferred instances: Label + value, Divider, AI suggestion,
+    charts.
+  - Padding 16, section gap 12, radius md, surface fill, border stroke.
+
+- Detail pane
+  - The selected item as a mini page beside its list, not a card: about 520px
+    wide, full height, no card border, a divider on its left edge, padding 24.
+  - Header: action title, asset and location, and the decision buttons at the
+    top right (Accept primary, Reject secondary, Escalate ghost). The reason
+    field sits under the header; required to reject or escalate.
+  - Sections separated by dividers, each with a heading and label/value pairs
+    in a two-column grid:
+    1. Why it's first (or "Why it's third of 8"): severity badge (Default),
+       impact, and one line explaining the ranking.
+    2. If you accept: work order crew, due date, procedure.
+    3. Evidence: trend chart against the threshold, date above threshold,
+       last sample.
+    4. AI view, only when there is one: likely cause, confidence, track record.
+  - Only three text treatments: section headings (body-strong, text-primary),
+    labels (caption, text-secondary), values (body, text-primary). Severity and
+    AI keep their own colors.
+  - Adds what the row can't; never repeats the row.
+
+- AI view (detail pane section)
+  - Heading "AI view" with the violet sparkle; announced as AI-generated.
+  - Always shows likely cause, confidence (%) and track record where
+    available ("Right 9 of 10 times here").
+  - Low confidence (<60%) says so in words, not just the number.
+
+- Trend card
+  - Title, today's numbers on the left (label above value), chart on the
+    right. 680px wide on the Morning triage page.
+
+- Trend tile
+  - Current value (tabular-nums, with unit and time measured) + trend line.
   - Trend line: neutral (slate-600). Threshold: dashed slate line.
   - Severity color appears only on the marker where the value crosses the threshold.
 
 - Audit row
-  - Who, decision, when (timestamp in tabular-nums), and "AI followed" or "AI overridden".
+  - Who, decision, when, and "AI followed" or "AI overridden".
+
+- Divider
+  - Horizontal or vertical; border token. Decorative only.
 
 ## Data visualization
 - Every chart has a title, labeled axes and units.
 - Every chart has a text summary or data table alternative.
 - Never rely on color alone to tell series apart.
 - Chart lines and shapes meet 3:1 contrast against their background.
+- Trends show observed data; estimates and forecasts are visually distinct
+  and labeled.
+
+## AI content rules
+- AI-generated content is always labeled, visually and for assistive technology.
+- The interface never makes AI output look more certain than it is.
+- Procedures (rule-based) and AI suggestions are always visually distinct;
+  where AI adjusts a procedure, both are shown.
 
 ## Rules from experience
 - Every number shows its unit, and every reading shows when it was taken.
-- The interface never makes AI output look more certain than it is.
+- Containers fill; content hugs.

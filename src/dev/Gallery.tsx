@@ -1,127 +1,84 @@
 import { useState, type ReactNode } from 'react'
-import { RiskQueue } from '../components/RiskQueue'
-import { DecisionPanel } from '../components/DecisionPanel'
-import { compareRisks } from '../lib/severity'
-import { Button } from '../components/ui/Button'
-import { SeverityBadge } from '../components/SeverityBadge'
-import { SeverityIndicator } from '../components/SeverityIndicator'
+import { SAMPLE_ACTIONS } from '../data/actions'
+import { compareActions } from '../lib/urgency'
 import { SEVERITIES } from '../lib/severity'
-import { AiSuggestion } from '../components/AiSuggestion'
-import { SAMPLE_RISKS } from '../data/risks'
-import { DetailHeaderVariants } from './DetailHeaderVariants'
-import { QueueRowVariants } from './QueueRowVariants'
-import { AiSuggestionInline } from '../components/AiSuggestionInline'
+import { ActionList } from '../components/ActionList'
+import { DetailPane } from '../components/DetailPane'
+import { SeverityBadge } from '../components/SeverityBadge'
+import { Button } from '../components/ui/Button'
+import { Tag } from '../components/ui/Tag'
+
+const SORTED = [...SAMPLE_ACTIONS].sort(compareActions)
 
 /** Minimal review page: every component in its main states. Open at #gallery. */
 export function Gallery() {
   return (
-    <main id="main" className="flex flex-col gap-8 p-6">
-      <h1 className="mx-auto w-full max-w-3xl text-title">Component gallery</h1>
+    <main id="main" className="mx-auto flex max-w-5xl flex-col gap-8 p-8">
+      <h1 className="text-title">Component gallery</h1>
 
-      <section className="flex flex-col gap-3">
-        <div className="flex flex-col gap-1">
-          <h2 className="text-subtitle">AI suggestion: one pattern, two sizes</h2>
-          <p className="text-caption text-text-secondary">
-            Same violet sparkle and the same order (recommendation, then confidence) at both sizes. The compact size
-            is regular caption text with no container; the full size adds the reason.
-          </p>
-        </div>
-        <div className="grid items-start gap-4 lg:grid-cols-3">
-          <div className="flex flex-col gap-3">
-            <h3 className="text-body-strong">Compact (list rows, cards)</h3>
-            <div className="flex flex-col items-start gap-2 rounded-md border border-border bg-surface p-4">
-              {[SAMPLE_RISKS[0], SAMPLE_RISKS[2], SAMPLE_RISKS[3]].map((r) => (
-                <AiSuggestionInline key={r.id} suggestion={r.suggestion} />
-              ))}
-            </div>
-          </div>
-          <div className="flex flex-col gap-3 lg:col-span-2">
-            <h3 className="text-body-strong">Full (detail pane, unchanged)</h3>
-            <AiSuggestion suggestion={SAMPLE_RISKS[2].suggestion} />
-          </div>
-        </div>
-      </section>
-
-      <section className="flex flex-col gap-3">
-        <div className="flex flex-col gap-1">
-          <h2 className="text-subtitle">Queue rows: stacked</h2>
-          <p className="text-caption text-text-secondary">
-            Name first, severity second. Every line starts at the same left edge, so severity icons and AI sparkles
-            line up in straight lanes without a separate column. Rows are static previews.
-          </p>
-        </div>
-        <QueueRowVariants risks={SORTED} />
-      </section>
-
-      <section className="flex flex-col gap-3">
-        <div className="flex flex-col gap-1">
-          <h2 className="text-subtitle">Risk detail card: Carbon structure, Fluent type</h2>
-          <p className="text-caption text-text-secondary">
-            Order: name, severity, issue, AI suggestion, time flagged. Carbon ProductiveCard anatomy: title (asset,
-            then severity) → description (issue) → body (AI suggestion, time flagged) → actions; the label slot is
-            unused because it sits above the title. Severity is a Carbon icon indicator. Type and spacing are Fluent 2.
-            Shown with a normal and a low-confidence risk. Buttons are a static preview.
-          </p>
-        </div>
-        <DetailHeaderVariants risks={[SAMPLE_RISKS[0], SAMPLE_RISKS[3]]} />
-      </section>
-
-      <div className="mx-auto flex w-full max-w-3xl flex-col gap-8">
-        <Section title="Severity: current badge vs. Carbon icon indicator">
-          <div className="flex flex-col gap-3">
-            <div className="flex flex-wrap gap-2">
-              {SEVERITIES.map((s) => (
-                <SeverityBadge key={s} severity={s} />
-              ))}
-            </div>
-            <div className="flex flex-wrap gap-4">
-              {SEVERITIES.map((s) => (
-                <SeverityIndicator key={s} severity={s} />
-              ))}
-            </div>
-          </div>
-        </Section>
-        <Section title="AI suggestion: normal and low confidence">
-          <div className="flex flex-col gap-4">
-            <AiSuggestion suggestion={SAMPLE_RISKS[0].suggestion} />
-            <AiSuggestion suggestion={SAMPLE_RISKS[3].suggestion} />
-          </div>
-        </Section>
-        <Section title="Risk queue (keyboard: Tab in, ↑ ↓ Home End, Enter)">
-          <QueueDemo />
-        </Section>
-        <Section title="Risk queue: empty">
-          <RiskQueue risks={[]} selectedId={null} onOpen={() => {}} />
-        </Section>
-        <Section title="Decision panel (try Reject with no reason)">
-          <DecisionDemo />
-        </Section>
-        <Section title="Buttons">
+      <Section title="Severity badge: Default (detail views) and Inline (list rows)">
+        <div className="flex flex-col gap-3">
           <div className="flex flex-wrap gap-2">
-            <Button variant="primary">Accept</Button>
-            <Button>Reject</Button>
-            <Button>Escalate</Button>
-            <Button variant="ghost">View history</Button>
+            {SEVERITIES.map((s) => (
+              <SeverityBadge key={s} severity={s} />
+            ))}
           </div>
-        </Section>
-      </div>
+          <div className="flex flex-wrap gap-4">
+            {SEVERITIES.map((s) => (
+              <SeverityBadge key={s} severity={s} variant="inline" />
+            ))}
+          </div>
+        </div>
+      </Section>
+
+      <Section title="Tag: neutral and AI (no tag means a standard procedure)">
+        <div className="flex flex-wrap gap-2">
+          <Tag>AI followed</Tag>
+          <Tag>AI overridden</Tag>
+          <Tag variant="ai" />
+        </div>
+      </Section>
+
+      <Section title="Action list (keyboard: Tab in, ↑ ↓ Home End, Enter)">
+        <ListDemo />
+      </Section>
+
+      <Section title="Action list: empty">
+        <ActionList actions={[]} selectedId={null} onOpen={() => {}} title="Actions (empty example)" />
+      </Section>
+
+      <Section title="Detail pane: standard action (try Reject with no reason)">
+        <PaneDemo index={0} />
+      </Section>
+
+      <Section title="Detail pane: AI-suggested action, low confidence">
+        <PaneDemo index={SORTED.length - 1} />
+      </Section>
+
+      <Section title="Buttons">
+        <div className="flex flex-wrap gap-2">
+          <Button variant="primary">Accept</Button>
+          <Button>Reject</Button>
+          <Button variant="ghost">Escalate</Button>
+        </div>
+      </Section>
     </main>
   )
 }
 
-const SORTED = [...SAMPLE_RISKS].sort(compareRisks)
-
-function QueueDemo() {
+function ListDemo() {
   const [selectedId, setSelectedId] = useState<string | null>(SORTED[0].id)
-  return <RiskQueue risks={SORTED} selectedId={selectedId} onOpen={setSelectedId} />
+  return <ActionList actions={SORTED} selectedId={selectedId} onOpen={setSelectedId} />
 }
 
-function DecisionDemo() {
+function PaneDemo({ index }: { index: number }) {
   const [last, setLast] = useState('No decision yet.')
   return (
     <div className="flex flex-col gap-3">
-      <DecisionPanel
-        assetName="Transformer T-114"
+      <DetailPane
+        action={SORTED[index]}
+        position={index + 1}
+        total={SORTED.length}
         onDecide={(kind, reason) => setLast(`Decided: ${kind}${reason ? `, reason: ${reason}` : ''}`)}
       />
       <p className="text-caption text-text-secondary">{last}</p>

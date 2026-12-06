@@ -14,9 +14,11 @@
   /* Neutrals */
   --color-surface: #ffffff; /* white */
   --color-surface-raised: #f8fafc; /* slate-50 */
-  --color-border: #e2e8f0; /* slate-200: decorative dividers only (1.23:1) */
+  --color-surface-sunken: #f1f5f9; /* slate-100: neutral tags (text-secondary on it: 6.92:1) */
+  --color-border: #e2e8f0; /* slate-200: dividers and card edges only (1.23:1) */
+  --color-border-strong: #64748b; /* slate-500: form-field outlines (4.76:1 on surface, 4.55:1 on surface-raised) */
   --color-text-primary: #0f172a; /* slate-900 */
-  --color-text-secondary: #475569; /* slate-600: also form-field outlines (7.58:1) */
+  --color-text-secondary: #475569; /* slate-600 */
 
   /* Accent */
   --color-accent: #0f766e; /* teal-700 */
@@ -32,7 +34,7 @@
   --color-sev-high-bg: #fff7ed; /* orange-50 */
   --color-sev-high-fill: #f97316; /* orange-500 */
   --color-sev-medium-text: #92400e; /* amber-800 */
-  --color-sev-medium-bg: #fffbeb; /* amber-50 */
+  --color-sev-medium-bg: #fef3c7; /* amber-100: reads as yellow; amber-800 text on it is 6.37:1 */
   --color-sev-medium-fill: #fbbf24; /* amber-400 */
   --color-sev-low-text: #334155; /* slate-700 */
   --color-sev-low-bg: #f1f5f9; /* slate-100 */
@@ -76,6 +78,10 @@
   --text-title: 24px; /* Fluent 2 Title 3 */
   --text-title--line-height: 32px;
   --text-title--font-weight: 600;
+
+  /* Layout widths (Morning triage, DESIGN.md) */
+  --container-detail-pane: 520px;
+  --container-trend-card: 680px;
 
   /* Radius */
   --radius-*: initial;

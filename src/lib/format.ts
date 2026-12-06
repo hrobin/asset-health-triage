@@ -1,4 +1,4 @@
-import type { DecisionKind, Metric, Reading } from '../types/risk'
+import type { DecisionKind, Metric, Reading } from '../types/action'
 import { now } from './now'
 
 const UNITS_WITHOUT_SPACE = new Set(['°C', '%'])
@@ -45,9 +45,7 @@ export function isLowConfidence(confidence: number): boolean {
 
 /** "91% confidence" or "Low confidence (54%)" */
 export function formatConfidence(confidence: number): string {
-  return isLowConfidence(confidence)
-    ? `Low confidence (${confidence}%)`
-    : `${confidence}% confidence`
+  return isLowConfidence(confidence) ? `Low confidence (${confidence}%)` : `${confidence}% confidence`
 }
 
 export const DECISION_LABEL: Record<DecisionKind, string> = {
@@ -65,7 +63,8 @@ export const DECISION_PAST: Record<DecisionKind | 'reopen', string> = {
 }
 
 export function isOutOfRange(metric: Metric, value: number): boolean {
-  return metric.direction === 'above' ? value > metric.threshold : value < metric.threshold
+  if (metric.threshold === undefined) return false
+  return metric.direction === 'below' ? value < metric.threshold : value > metric.threshold
 }
 
 /** Readings where the value first moves past the threshold (one per excursion). */
@@ -85,6 +84,12 @@ export function summarizeTrend(metric: Metric): string {
   const last = readings[readings.length - 1]
   const v = (n: number) => formatValue(n, unit, decimals)
   const days = Math.round((last.takenAt.getTime() - first.takenAt.getTime()) / 86_400_000) + 1
+  if (metric.threshold === undefined) {
+    // "Open actions went from 5 to 8 over 30 days, ranging from 4 to 10 actions."
+    const values = readings.map((r) => r.value)
+    const n = (x: number) => x.toFixed(decimals)
+    return `${name} went from ${n(first.value)} to ${n(last.value)} over ${days} days, ranging from ${n(Math.min(...values))} to ${v(Math.max(...values))}.`
+  }
   const change = last.value - first.value
   const steady = Math.abs(change) < 10 ** -decimals * 5
   const parts = [
@@ -94,11 +99,13 @@ export function summarizeTrend(metric: Metric): string {
   ]
 
   const peak = readings.reduce((a, b) => {
-    const further = metric.direction === 'above' ? b.value > a.value : b.value < a.value
+    const further = metric.direction === 'below' ? b.value < a.value : b.value > a.value
     return further ? b : a
   })
   if (peak !== last && isOutOfRange(metric, peak.value)) {
-    parts.push(`It ${metric.direction === 'above' ? 'peaked' : 'dropped'} at ${v(peak.value)} on ${formatDay(peak.takenAt)}.`)
+    parts.push(
+      `It ${metric.direction === 'below' ? 'dropped' : 'peaked'} at ${v(peak.value)} on ${formatDay(peak.takenAt)}.`,
+    )
   }
 
   const crossings = thresholdCrossings(metric)
@@ -114,7 +121,7 @@ export function summarizeTrend(metric: Metric): string {
   }
   parts.push(
     isOutOfRange(metric, last.value)
-      ? `The latest reading is ${metric.direction} the threshold.`
+      ? `The latest reading is ${metric.direction ?? 'above'} the threshold.`
       : 'The latest reading is within the threshold.',
   )
   return parts.join(' ')
