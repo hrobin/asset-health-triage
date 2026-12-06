@@ -98,8 +98,13 @@ text, instance swap) and slots for flexible content.
   - Uses the severity tokens and standard shapes (octagon, filled triangle,
     outlined triangle, circle).
   - Same size and shape for all levels; only icon, label and color change.
-  - In list rows, the badge sits at the start of the secondary line,
-    followed by the impact.
+  - Two styles:
+    - Default: icon + label on the severity background. Use in detail views.
+    - Inline (Carbon's shape indicator pattern): 12px shape before the label,
+      label in caption-strong using the severity text token, no background.
+      Use in list rows and action rows.
+  - In list rows, the Inline badge sits at the start of the secondary line,
+    followed by the impact, vertically centered with the impact text.
 
 - Text field
   - Vertical stack: label, input, helper text. Input or textarea.
