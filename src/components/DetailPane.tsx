@@ -57,7 +57,7 @@ export function DetailPane({ action, position, total, onDecide, onEscape, headin
     <section
       aria-labelledby={headingId}
       onKeyDown={onKeyDown}
-      className="flex min-w-0 flex-col border-t border-border p-6 lg:w-[520px] lg:shrink-0 lg:border-t-0 lg:border-l"
+      className="flex min-w-0 flex-col border-t border-border p-6 lg:w-detail-pane lg:shrink-0 lg:border-t-0 lg:border-l"
     >
       <header className="flex flex-col gap-4 pb-6">
         <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3">

@@ -79,6 +79,10 @@
   --text-title--line-height: 32px;
   --text-title--font-weight: 600;
 
+  /* Layout widths (Morning triage, DESIGN.md) */
+  --container-detail-pane: 520px;
+  --container-trend-card: 680px;
+
   /* Radius */
   --radius-*: initial;
   --radius-sm: 4px; /* controls, badges */

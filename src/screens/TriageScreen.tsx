@@ -97,7 +97,7 @@ export function TriageScreen() {
             headingRef={detailHeadingRef}
           />
         ) : (
-          <p className="border-t border-border p-6 text-body text-text-secondary lg:w-[520px] lg:shrink-0 lg:border-t-0 lg:border-l">
+          <p className="border-t border-border p-6 text-body text-text-secondary lg:w-detail-pane lg:shrink-0 lg:border-t-0 lg:border-l">
             {open.length ? 'Select an action to see its details.' : 'Every action has a decision.'}
           </p>
         )}
@@ -113,7 +113,7 @@ function TrendCard({ open }: { open: Action[] }) {
   return (
     <section
       aria-labelledby={headingId}
-      className="flex w-full max-w-[680px] flex-col gap-3 rounded-md border border-border bg-surface p-4"
+      className="flex w-full max-w-trend-card flex-col gap-3 rounded-md border border-border bg-surface p-4"
     >
       <h2 id={headingId} className="text-subtitle">
         Open actions, 30-day trend
