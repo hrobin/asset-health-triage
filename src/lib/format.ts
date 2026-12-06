@@ -1,4 +1,4 @@
-import type { DecisionKind, Metric, Reading } from '../types/risk'
+import type { DecisionKind, Metric, Reading } from '../types/action'
 import { now } from './now'
 
 const UNITS_WITHOUT_SPACE = new Set(['°C', '%'])
@@ -65,7 +65,8 @@ export const DECISION_PAST: Record<DecisionKind | 'reopen', string> = {
 }
 
 export function isOutOfRange(metric: Metric, value: number): boolean {
-  return metric.direction === 'above' ? value > metric.threshold : value < metric.threshold
+  if (metric.threshold === undefined) return false
+  return metric.direction === 'below' ? value < metric.threshold : value > metric.threshold
 }
 
 /** Readings where the value first moves past the threshold (one per excursion). */
@@ -94,13 +95,14 @@ export function summarizeTrend(metric: Metric): string {
   ]
 
   const peak = readings.reduce((a, b) => {
-    const further = metric.direction === 'above' ? b.value > a.value : b.value < a.value
+    const further = metric.direction === 'below' ? b.value < a.value : b.value > a.value
     return further ? b : a
   })
   if (peak !== last && isOutOfRange(metric, peak.value)) {
-    parts.push(`It ${metric.direction === 'above' ? 'peaked' : 'dropped'} at ${v(peak.value)} on ${formatDay(peak.takenAt)}.`)
+    parts.push(`It ${metric.direction === 'below' ? 'dropped' : 'peaked'} at ${v(peak.value)} on ${formatDay(peak.takenAt)}.`)
   }
 
+  if (metric.threshold === undefined) return parts.join(' ')
   const crossings = thresholdCrossings(metric)
   const threshold = v(metric.threshold)
   if (crossings.length === 0) {
@@ -114,7 +116,7 @@ export function summarizeTrend(metric: Metric): string {
   }
   parts.push(
     isOutOfRange(metric, last.value)
-      ? `The latest reading is ${metric.direction} the threshold.`
+      ? `The latest reading is ${metric.direction ?? 'above'} the threshold.`
       : 'The latest reading is within the threshold.',
   )
   return parts.join(' ')

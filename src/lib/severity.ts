@@ -1,4 +1,5 @@
-import type { Risk, Severity } from '../types/risk'
+import type { Severity } from '../types/action'
+import type { Risk } from '../types/risk'
 
 interface SeverityStyle {
   label: string

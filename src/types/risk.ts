@@ -1,24 +1,6 @@
-export type Severity = 'critical' | 'high' | 'medium' | 'low'
+import type { DecisionKind, Metric, Severity } from './action'
 
-export type DecisionKind = 'accept' | 'reject' | 'escalate'
-
-export interface Reading {
-  takenAt: Date
-  value: number
-}
-
-export interface Metric {
-  /** Sentence-case name, e.g. "Oil temperature". */
-  name: string
-  /** Unit as shown after the number, e.g. "°C", "mm/s", "ppm". */
-  unit: string
-  decimals: number
-  threshold: number
-  /** Whether a reading is out of range when above or below the threshold. */
-  direction: 'above' | 'below'
-  /** Oldest first. */
-  readings: Reading[]
-}
+export type { DecisionKind, Metric, Reading, Severity } from './action'
 
 export interface AiSuggestion {
   recommendation: DecisionKind

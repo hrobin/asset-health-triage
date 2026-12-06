@@ -21,8 +21,8 @@ export function HealthTile({ metric }: { metric: Metric }) {
         <p className="text-title tabular-nums">{v(latest.value)}</p>
         <p className="text-body text-text-secondary">
           {out
-            ? `${metric.direction === 'above' ? 'Above' : 'Below'} the ${v(metric.threshold)} threshold`
-            : `Within the ${v(metric.threshold)} threshold`}
+            ? `${metric.direction === 'above' ? 'Above' : 'Below'} the ${v(metric.threshold ?? 0)} threshold`
+            : `Within the ${v(metric.threshold ?? 0)} threshold`}
         </p>
         <p className="text-caption text-text-secondary tabular-nums">
           Taken <time dateTime={latest.takenAt.toISOString()}>{formatWhen(latest.takenAt)}</time>
