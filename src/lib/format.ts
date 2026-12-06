@@ -85,8 +85,10 @@ export function summarizeTrend(metric: Metric): string {
   const v = (n: number) => formatValue(n, unit, decimals)
   const days = Math.round((last.takenAt.getTime() - first.takenAt.getTime()) / 86_400_000) + 1
   if (metric.threshold === undefined) {
+    // "Open actions went from 5 to 8 over 30 days, ranging from 4 to 10 actions."
     const values = readings.map((r) => r.value)
-    return `${name} went from ${v(first.value)} to ${v(last.value)} over ${days} days, ranging from ${v(Math.min(...values))} to ${v(Math.max(...values))}.`
+    const n = (x: number) => x.toFixed(decimals)
+    return `${name} went from ${n(first.value)} to ${n(last.value)} over ${days} days, ranging from ${n(Math.min(...values))} to ${v(Math.max(...values))}.`
   }
   const change = last.value - first.value
   const steady = Math.abs(change) < 10 ** -decimals * 5
