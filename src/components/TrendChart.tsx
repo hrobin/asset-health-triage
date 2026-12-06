@@ -139,7 +139,7 @@ export function TrendChart({ metric, severity, title, headingLevel = 3, height: 
         </svg>
       </div>
 
-      <p id={summaryId} className="text-body text-text-secondary">
+      <p id={summaryId} className="text-body">
         {summarizeTrend(metric)}
       </p>
 
